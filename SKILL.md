@@ -47,8 +47,10 @@ The content of changelog + backlog MUST be passed to every researcher agent in P
 
 **Step 1.2 — Scan codebase structure:**
 
-- `Glob("**/*.py")`, `Glob("**/*.js")`, `Glob("**/*.ts")` — source files
-- `Glob("**/*.md")` — docs
+- Source files (configurable, default): `Glob("**/*.{py,js,ts,go,rs,rb,java,sh,cs,cpp,c,php,swift,kt}")`
+- Config files: `Glob("**/*.{json,yaml,yml,toml}")`
+- Docs: `Glob("**/*.md")`
+- Log which extensions were scanned: `[{ts}] SCOUT extensions={list}`
 - `Bash: git log --oneline -30` — recent activity
 - Read key entry points
 
@@ -68,6 +70,7 @@ Roles should be DYNAMIC — tailored to THIS codebase. Trading bots, web apps, C
 5. Append new findings to _backlog.md (pending)
 6. Save report + print summary (pending)
 
+Log: `[{ts}] SCOUT extensions={scanned_extensions}`
 Log: `[{ts}] SCOUT done roles={N} prior_backlog_entries={M}`
 
 ## Phase 2a: RESEARCHERS (Sonnet agents, parallel)
